@@ -1,0 +1,438 @@
+{
+  "swagger": "src/docs/swagger.json",
+  "versao": "OpenAPI 3.0.3",
+  "titulo": "API de Compras",
+  "servidores": [
+    "http://localhost:3000"
+  ],
+  "base_path": "",
+  "total_operacoes": 10,
+  "total_variacoes": 28,
+  "operacoes": [
+    {
+      "operacao": "GET /health",
+      "resumo": "Verifica se a API está de pé e saudável",
+      "tags": [
+        "Health"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "API saudável",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "503",
+          "descricao": "API com problemas",
+          "content_type": null,
+          "tem_schema": false
+        }
+      ]
+    },
+    {
+      "operacao": "POST /users/register",
+      "resumo": "Cadastra um novo usuário",
+      "tags": [
+        "Usuários"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [],
+      "corpo_requisicao": {
+        "obrigatorio": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "name",
+            "email",
+            "password"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 3,
+              "example": "Ana Costa"
+            },
+            "email": {
+              "type": "string",
+              "format": "email",
+              "example": "ana@compras.com"
+            },
+            "password": {
+              "type": "string",
+              "minLength": 6,
+              "example": "123456"
+            }
+          }
+        }
+      },
+      "respostas": [
+        {
+          "status": "201",
+          "descricao": "Usuário criado",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "400",
+          "descricao": "Dados inválidos",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "409",
+          "descricao": "Email já cadastrado",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "POST /users/login",
+      "resumo": "Autentica o usuário e retorna um token JWT",
+      "tags": [
+        "Usuários"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [],
+      "corpo_requisicao": {
+        "obrigatorio": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "email",
+            "password"
+          ],
+          "properties": {
+            "email": {
+              "type": "string",
+              "format": "email",
+              "example": "maria@compras.com"
+            },
+            "password": {
+              "type": "string",
+              "example": "123456"
+            }
+          }
+        }
+      },
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Login realizado",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "400",
+          "descricao": "Dados inválidos",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "401",
+          "descricao": "Email ou senha inválidos",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "GET /users/me",
+      "resumo": "Retorna os dados do usuário autenticado",
+      "tags": [
+        "Usuários"
+      ],
+      "requer_autenticacao": true,
+      "parametros": [],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Usuário autenticado",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "401",
+          "descricao": "Token ausente, inválido ou expirado",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "GET /products",
+      "resumo": "Lista todos os produtos",
+      "tags": [
+        "Produtos"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Lista de produtos",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "POST /products",
+      "resumo": "Cadastra um novo produto",
+      "tags": [
+        "Produtos"
+      ],
+      "requer_autenticacao": true,
+      "parametros": [],
+      "corpo_requisicao": {
+        "obrigatorio": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "name",
+            "price",
+            "stock"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "example": "Biscoito 200g"
+            },
+            "description": {
+              "type": "string",
+              "example": "Biscoito recheado de chocolate"
+            },
+            "price": {
+              "type": "number",
+              "example": 3.99
+            },
+            "stock": {
+              "type": "integer",
+              "example": 50
+            }
+          }
+        }
+      },
+      "respostas": [
+        {
+          "status": "201",
+          "descricao": "Produto criado",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "400",
+          "descricao": "Dados inválidos",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "401",
+          "descricao": "Token ausente, inválido ou expirado",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "GET /products/{id}",
+      "resumo": "Detalha um produto",
+      "tags": [
+        "Produtos"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [
+        {
+          "nome": "id",
+          "em": "path",
+          "obrigatorio": true,
+          "tipo": "integer"
+        }
+      ],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Produto",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "400",
+          "descricao": "Dados inválidos",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "404",
+          "descricao": "Recurso não encontrado",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "GET /purchases",
+      "resumo": "Lista as compras do usuário autenticado",
+      "tags": [
+        "Compras"
+      ],
+      "requer_autenticacao": true,
+      "parametros": [],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Lista de compras",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "401",
+          "descricao": "Token ausente, inválido ou expirado",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "POST /purchases",
+      "resumo": "Realiza uma compra",
+      "tags": [
+        "Compras"
+      ],
+      "requer_autenticacao": true,
+      "parametros": [],
+      "corpo_requisicao": {
+        "obrigatorio": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "required": [
+            "items"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "productId",
+                  "quantity"
+                ],
+                "properties": {
+                  "productId": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "example": 2
+                  }
+                }
+              }
+            }
+          },
+          "example": {
+            "items": [
+              {
+                "productId": 1,
+                "quantity": 2
+              },
+              {
+                "productId": 3,
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      },
+      "respostas": [
+        {
+          "status": "201",
+          "descricao": "Compra realizada",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "400",
+          "descricao": "Dados inválidos",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "401",
+          "descricao": "Token ausente, inválido ou expirado",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "404",
+          "descricao": "Recurso não encontrado",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "422",
+          "descricao": "Estoque insuficiente",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    },
+    {
+      "operacao": "GET /purchases/{id}",
+      "resumo": "Detalha uma compra do usuário autenticado",
+      "tags": [
+        "Compras"
+      ],
+      "requer_autenticacao": true,
+      "parametros": [
+        {
+          "nome": "id",
+          "em": "path",
+          "obrigatorio": true,
+          "tipo": "integer"
+        }
+      ],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Compra",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "400",
+          "descricao": "Dados inválidos",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "401",
+          "descricao": "Token ausente, inválido ou expirado",
+          "content_type": "application/json",
+          "tem_schema": true
+        },
+        {
+          "status": "404",
+          "descricao": "Recurso não encontrado",
+          "content_type": "application/json",
+          "tem_schema": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "register": {
+    "valid": {
+      "name": "Usuario Teste Automatizado",
+      "emailPrefix": "teste.automatizado",
+      "emailDomain": "compras.com",
+      "password": "123456"
+    },
+    "invalid": {},
+    "duplicated": {
+      "name": "Maria Silva",
+      "email": "maria@compras.com",
+      "password": "123456"
+    }
+  },
+  "login": {
+    "invalid": {},
+    "wrongPassword": "senhaerrada"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "create": {
+    "valid": {
+      "name": "Biscoito 200g",
+      "description": "Biscoito recheado de chocolate",
+      "price": 3.99,
+      "stock": 50
+    },
+    "invalid": {}
+  },
+  "ids": {
+    "existing": 1,
+    "invalid": "abc",
+    "nonexistent": 99999
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "create": {
+    "valid": { "items": [{ "productId": 2, "quantity": 1 }] },
+    "emptyItems": { "items": [] },
+    "nonexistentProduct": { "items": [{ "productId": 99999, "quantity": 1 }] },
+    "outOfStock": { "items": [{ "productId": 7, "quantity": 1 }] }
+  },
+  "ids": {
+    "existing": 1,
+    "invalid": "abc",
+    "nonexistent": 99999
+  }
+}
