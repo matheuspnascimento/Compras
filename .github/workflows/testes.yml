@@ -1,0 +1,77 @@
+name: Testes automatizados
+
+# Executa quando um pull request para a main é aberto, reaberto ou
+# atualizado (novos commits enviados para a branch do PR).
+on:
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, reopened]
+
+# Cancela execuções antigas do mesmo PR quando chega um commit novo
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: Testes da API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # Variáveis lidas pelos testes (test/helpers/env.js). O .env não vai para o
+    # repositório, então elas são definidas aqui. As credenciais são as do
+    # usuário de teste do seed (documentado no README), não um segredo real.
+    env:
+      PORT: 3000
+      API_BASE_URL: http://localhost:3000
+      SWAGGER_PATH: src/docs/swagger.json
+      API_USER_EMAIL: maria@compras.com
+      API_USER_PASSWORD: '123456'
+
+    steps:
+      - name: 1) Clonar o projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: 2) Instalar as dependências
+        run: npm ci
+
+      - name: 3) Iniciar a API
+        run: |
+          nohup npm start > api.log 2>&1 &
+          echo "API iniciada em segundo plano (PID $!)"
+
+      - name: 4) Aguardar a API ficar de pé (GET /health a cada 1s)
+        run: |
+          for tentativa in $(seq 1 60); do
+            if curl -sf "$API_BASE_URL/health" > /dev/null; then
+              echo "API de pé após $tentativa tentativa(s)"
+              exit 0
+            fi
+            echo "Tentativa $tentativa: API ainda não respondeu, aguardando 1s..."
+            sleep 1
+          done
+          echo "::error::A API não respondeu em /health dentro de 60s"
+          cat api.log
+          exit 1
+
+      - name: 5) Executar os testes
+        run: npm test
+
+      - name: Publicar relatório dos testes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-testes
+          path: reports/mochawesome/
+          if-no-files-found: ignore
+
+      - name: Mostrar log da API em caso de falha
+        if: failure()
+        run: cat api.log || true
