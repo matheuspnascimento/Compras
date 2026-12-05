@@ -1,3 +1,6 @@
 node_modules/
 logs/
 .env
+relatorios/ 
+reports/
+relatorio-json-schema.md
